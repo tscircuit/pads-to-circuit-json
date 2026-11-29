@@ -122,7 +122,11 @@ export const getPlatedHoleShape = ({
     normalizedRotationDelta,
     180 - normalizedRotationDelta,
   )
-  if (pad.shape === "oval" && centersMatch && rotationDelta < 1e-6) {
+  if (
+    pad.shape === "oval" &&
+    centersMatch &&
+    (holeIsCircular || rotationDelta < 1e-6)
+  ) {
     return {
       ...center,
       shape: "pill",

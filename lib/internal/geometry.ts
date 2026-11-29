@@ -50,31 +50,41 @@ export const getComponentBoundsByReference = (
 ): Map<string, GeometryBounds> => {
   const boundsByReference = new Map<string, GeometryBounds>()
   for (const pad of geometry.pads) {
+    const radians = ((pad.rotation ?? 0) * Math.PI) / 180
+    const cos = Math.abs(Math.cos(radians))
+    const sin = Math.abs(Math.sin(radians))
+    const halfWidth = (pad.width * cos + pad.height * sin) / 2
+    const halfHeight = (pad.width * sin + pad.height * cos) / 2
     includePoint(
       boundsByReference,
       pad.reference,
-      pad.center.x - pad.width / 2,
-      pad.center.y - pad.height / 2,
+      pad.center.x - halfWidth,
+      pad.center.y - halfHeight,
     )
     includePoint(
       boundsByReference,
       pad.reference,
-      pad.center.x + pad.width / 2,
-      pad.center.y + pad.height / 2,
+      pad.center.x + halfWidth,
+      pad.center.y + halfHeight,
     )
   }
   for (const hole of geometry.holes) {
+    const radians = ((hole.rotation ?? 0) * Math.PI) / 180
+    const cos = Math.abs(Math.cos(radians))
+    const sin = Math.abs(Math.sin(radians))
+    const halfWidth = (hole.width * cos + hole.height * sin) / 2
+    const halfHeight = (hole.width * sin + hole.height * cos) / 2
     includePoint(
       boundsByReference,
       hole.reference,
-      hole.center.x - hole.width / 2,
-      hole.center.y - hole.height / 2,
+      hole.center.x - halfWidth,
+      hole.center.y - halfHeight,
     )
     includePoint(
       boundsByReference,
       hole.reference,
-      hole.center.x + hole.width / 2,
-      hole.center.y + hole.height / 2,
+      hole.center.x + halfWidth,
+      hole.center.y + halfHeight,
     )
   }
   for (const path of geometry.paths) {
